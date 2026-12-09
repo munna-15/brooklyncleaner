@@ -1,0 +1,137 @@
+
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Hero entrance animation */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Reusable button utility */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition active:scale-[.98];
+}
+
+/* Reusable component styles */
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-ink hover:brightness-95;
+  }
+
+  .btn-dark {
+    @apply btn bg-ink text-white hover:bg-brand-dark;
+  }
+
+  .btn-ghost {
+    @apply btn border border-ink/20 hover:border-ink/50;
+  }
+
+  .btn-light {
+    @apply btn bg-white text-ink hover:bg-white/90;
+  }
+
+  .btn-outline-light {
+    @apply btn border border-white/40 text-white hover:bg-white/10;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink/10 bg-white shadow-[0_1px_2px_rgba(10,27,42,.04)];
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10;
+  }
+
+  .h2 {
+    @apply font-display text-4xl font-light leading-[1.05] tracking-tight md:text-5xl lg:text-6xl;
+  }
+
+  .eyebrow {
+    @apply mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-brand;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-current;
+  }
+
+  .section {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  .wrap {
+    @apply mx-auto max-w-7xl px-4 md:px-6;
+  }
+}
+
+/* Service-area map pulse animation */
+.map-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping-ring 2.8s ease-out infinite;
+}
+
+.map-ping-2 {
+  animation-delay: 1.4s;
+}
+
+@keyframes ping-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
